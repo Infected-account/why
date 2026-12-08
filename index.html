@@ -3,7 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>UNKNOWN SIGNAL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>untitled.network</title>
 
 <style>
 * {
@@ -12,135 +13,470 @@
 
 body {
     margin: 0;
-    background: black;
-    color: red;
-    font-family: "Courier New", monospace;
-    overflow: hidden;
+    background: #0b0b0b;
+    color: #c8c8c8;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
 }
 
-#screen {
-    height: 100vh;
+/* HEADER */
+
+header {
+    height: 55px;
+    background: #111;
+    border-bottom: 1px solid #292929;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    padding: 0 7%;
 }
 
-#warning {
-    text-align: center;
+.logo {
+    color: #eee;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
 }
 
-h1 {
-    font-size: 26px;
+.status {
+    color: #777;
+    font-size: 11px;
 }
 
-p {
-    font-size: 13px;
-    margin: 30px;
+/* NAVIGATION */
+
+nav {
+    background: #101010;
+    border-bottom: 1px solid #252525;
+    padding: 13px 7%;
+    display: flex;
+    gap: 25px;
 }
 
-button {
-    display: block;
-    margin: 15px auto;
-    padding: 11px 13px;
-    background: red;
-    color: black;
-    border: none;
-    font-family: inherit;
+nav a {
+    color: #888;
+    text-decoration: none;
+    font-size: 12px;
     cursor: pointer;
 }
 
-button:hover {
-    background: darkred;
+nav a:hover {
     color: white;
 }
 
-/* HELP SCREEN */
+/* MAIN LAYOUT */
 
-#takeover {
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.page-title {
+    font-size: 20px;
+    color: #eee;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 20px;
+}
+
+/* POSTS */
+
+.section-title {
+    color: #999;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #292929;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.post {
+    background: #111;
+    border: 1px solid #242424;
+    padding: 15px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: border-color .2s;
+}
+
+.post:hover {
+    border-color: #666;
+}
+
+.post-title {
+    color: #ddd;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.post-info {
+    color: #666;
+    font-size: 11px;
+}
+
+.post-info span {
+    margin-right: 12px;
+}
+
+/* SIDEBAR */
+
+.sidebar-box {
+    background: #111;
+    border: 1px solid #292929;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.sidebar-title {
+    color: #ddd;
+    margin-bottom: 13px;
+    font-size: 12px;
+}
+
+.sidebar-item {
+    color: #888;
+    font-size: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #222;
+    cursor: pointer;
+}
+
+.sidebar-item:hover {
+    color: white;
+}
+
+/* SEARCH */
+
+input {
+    width: 100%;
+    background: #080808;
+    border: 1px solid #333;
+    padding: 11px;
+    color: white;
+    outline: none;
+}
+
+input:focus {
+    border-color: #888;
+}
+
+/* PAGES */
+
+.page {
     display: none;
-    position: fixed;
-    inset: 0;
-    background: black;
-    overflow: hidden;
 }
 
-.help {
-    position: absolute;
-    color: red;
-    font-size: 35px;
-    font-weight: bold;
-    white-space: nowrap;
+.page.active {
+    display: block;
 }
 
+.thread-body {
+    background: #111;
+    border: 1px solid #292929;
+    padding: 20px;
+    line-height: 1.7;
+    color: #aaa;
+}
+
+.thread-author {
+    color: #777;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.back {
+    color: #888;
+    cursor: pointer;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.back:hover {
+    color: white;
+}
+
+footer {
+    border-top: 1px solid #222;
+    padding: 25px 7%;
+    color: #444;
+    font-size: 11px;
+    margin-top: 70px;
+}
+
+@media(max-width: 700px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    header, nav {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<div id="screen">
-    <div id="warning">
-        <h1>UNIDENTIFIED SIGNAL DETECTED</h1>
-        <p>Do you wish to continue?</p>
+<header>
+    <div class="logo">untitled.network</div>
+    <div class="status">● CONNECTED</div>
+</header>
 
-        <button onclick="start()">YES</button>
-        <button onclick="decline()">NO</button>
+<nav>
+    <a onclick="showPage('home')">HOME</a>
+    <a onclick="showPage('discussions')">DISCUSSIONS</a>
+    <a onclick="showPage('archive')">ARCHIVE</a>
+    <a onclick="showPage('about')">ABOUT</a>
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+
+<div id="home" class="page active">
+
+    <div class="page-title">Welcome back.</div>
+    <div class="subtitle">
+        An anonymous place to discuss anything.
+    </div>
+
+    <div class="layout">
+
+        <main>
+            <div class="section-title">Recent discussions</div>
+
+            <div id="posts"></div>
+        </main>
+
+        <aside>
+
+            <div class="sidebar-box">
+                <div class="sidebar-title">NETWORK ACTIVITY</div>
+                <div class="sidebar-item">Users online: 024</div>
+                <div class="sidebar-item">Active threads: 183</div>
+                <div class="sidebar-item">New posts: 09</div>
+            </div>
+
+            <div class="sidebar-box">
+                <div class="sidebar-title">CATEGORIES</div>
+                <div class="sidebar-item"
+                onclick="showPage('discussions')">
+                    General discussion
+                </div>
+                <div class="sidebar-item"
+                onclick="showPage('discussions')">
+                    Gaming
+                </div>
+                <div class="sidebar-item"
+                onclick="showPage('discussions')">
+                    Technical support
+                </div>
+                <div class="sidebar-item"
+                onclick="showPage('discussions')">
+                    Miscellaneous
+                </div>
+            </div>
+
+            <div class="sidebar-box">
+                <div class="sidebar-title">SEARCH</div>
+                <input id="search"
+                placeholder="Search discussions..."
+                oninput="searchPosts()">
+            </div>
+
+        </aside>
     </div>
 </div>
 
-<div id="takeover"></div>
+<!-- DISCUSSIONS -->
+
+<div id="discussions" class="page">
+    <div class="page-title">Discussions</div>
+    <div class="subtitle">All recent conversations.</div>
+    <div id="discussionPosts"></div>
+</div>
+
+<!-- ARCHIVE -->
+
+<div id="archive" class="page">
+    <div class="page-title">Archive</div>
+    <div class="subtitle">Previously recorded discussions.</div>
+
+    <div class="post">
+        <div class="post-title">Archived conversations</div>
+        <div class="post-info">Nothing particularly interesting here.</div>
+    </div>
+</div>
+
+<!-- ABOUT -->
+
+<div id="about" class="page">
+    <div class="page-title">About</div>
+    <div class="thread-body">
+        This is an independent anonymous discussion network.
+
+        <br><br>
+
+        No accounts are required to browse.
+
+        <br><br>
+
+        Have a nice day.
+    </div>
+</div>
+
+<!-- THREAD -->
+
+<div id="thread" class="page">
+    <div class="back" onclick="showPage('home')">
+        ← BACK TO HOME
+    </div>
+
+    <div class="page-title" id="threadTitle"></div>
+    <div class="subtitle" id="threadInfo"></div>
+
+    <div class="thread-body" id="threadContent"></div>
+</div>
+
+</div>
+
+<footer>
+    untitled.network · Independent discussion network
+</footer>
 
 <script>
 
-let x = 20;
-let y = 20;
-let interval;
+const threads = [
+{
+    title: "Has anyone seen this Yeep?",
+    author: "anonymous_034",
+    replies: 12,
+    category: "Gaming",
+    content: "I was playing in a private lobby yesterday and noticed something strange about one of the building blocks. It seemed to be facing me even after I moved around. Probably just a bug?"
+},
+{
+    title: "Private lobby behavior",
+    author: "blockhead",
+    replies: 4,
+    category: "General",
+    content: "Has anyone noticed that private lobbies sometimes behave differently from public ones? I've been testing a few things."
+},
+{
+    title: "Does anyone have the original model?",
+    author: "unknown_user",
+    replies: 8,
+    category: "Technical",
+    content: "Looking for the original Yeep model. Specifically the one used to shape the building blocks."
+},
+{
+    title: "Weird audio in my recording",
+    author: "static_09",
+    replies: 6,
+    category: "Miscellaneous",
+    content: "I recorded some gameplay and noticed an audio artifact that I don't remember hearing while playing. Has anyone experienced this?"
+},
+{
+    title: "Why does this user have no profile?",
+    author: "anonymous_102",
+    replies: 3,
+    category: "General",
+    content: "I found a user in my lobby list. Clicking their profile does nothing. Their username is blank."
+},
+{
+    title: "[deleted]",
+    author: "anonymous",
+    replies: 0,
+    category: "Unknown",
+    content: "This discussion is no longer available."
+}
+];
 
-function start() {
+function renderPosts(list, target) {
 
-    document.getElementById("screen").style.display = "none";
+    const container = document.getElementById(target);
+    container.innerHTML = "";
 
-    const takeover = document.getElementById("takeover");
-    takeover.style.display = "block";
+    list.forEach((thread, index) => {
 
-    // Begin duplicating diagonally
-    interval = setInterval(() => {
+        const post = document.createElement("div");
+        post.className = "post";
 
-        const help = document.createElement("div");
+        post.innerHTML = `
+            <div class="post-title">
+                ${thread.title}
+            </div>
 
-        help.className = "help";
-        help.textContent = "HELP";
+            <div class="post-info">
+                <span>${thread.author}</span>
+                <span>${thread.replies} replies</span>
+                <span>${thread.category}</span>
+            </div>
+        `;
 
-        help.style.left = x + "px";
-        help.style.top = y + "px";
+        post.onclick = () => openThread(index);
 
-        takeover.appendChild(help);
+        container.appendChild(post);
 
-        // Move diagonally
-        x += 75;
-        y += 55;
-
-        // Start another diagonal line when reaching the edge
-        if (x > window.innerWidth - 100) {
-            x = 20;
-            y += 55;
-        }
-
-        // Restart vertically when reaching the bottom
-        if (y > window.innerHeight - 50) {
-            x = 20;
-            y = 20;
-        }
-
-    }, 100);
+    });
 
 }
 
-function decline() {
-    document.getElementById("warning").innerHTML = `
-        <h1>CONNECTION TERMINATED</h1>
-        <p>YOU WERE NOT SUPPOSED TO FIND THIS.</p>
-    `;
+function openThread(index) {
+
+    const thread = threads[index];
+
+    document.getElementById("threadTitle").textContent =
+        thread.title;
+
+    document.getElementById("threadInfo").textContent =
+        thread.author + " · " + thread.replies + " replies";
+
+    document.getElementById("threadContent").textContent =
+        thread.content;
+
+    showPage("thread");
+
 }
+
+function showPage(id) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+}
+
+function searchPosts() {
+
+    const query = document.getElementById("search")
+        .value.toLowerCase();
+
+    const results = threads.filter(thread =>
+        thread.title.toLowerCase().includes(query) ||
+        thread.author.toLowerCase().includes(query)
+    );
+
+    renderPosts(results, "posts");
+
+}
+
+renderPosts(threads, "posts");
+renderPosts(threads, "discussionPosts");
 
 </script>
 
