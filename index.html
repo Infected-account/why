@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UNKNOWN SIGNAL</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: black;
+    color: red;
+    font-family: "Courier New", monospace;
+    overflow: hidden;
+}
+
+#screen {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#warning {
+    text-align: center;
+}
+
+h1 {
+    font-size: 26px;
+}
+
+p {
+    font-size: 13px;
+    margin: 30px;
+}
+
+button {
+    display: block;
+    margin: 15px auto;
+    padding: 11px 13px;
+    background: red;
+    color: black;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background: darkred;
+    color: white;
+}
+
+/* HELP SCREEN */
+
+#takeover {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: black;
+    overflow: hidden;
+}
+
+.help {
+    position: absolute;
+    color: red;
+    font-size: 35px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="screen">
+    <div id="warning">
+        <h1>UNIDENTIFIED SIGNAL DETECTED</h1>
+        <p>Do you wish to continue?</p>
+
+        <button onclick="start()">YES</button>
+        <button onclick="decline()">NO</button>
+    </div>
+</div>
+
+<div id="takeover"></div>
+
+<script>
+
+let x = 20;
+let y = 20;
+let interval;
+
+function start() {
+
+    document.getElementById("screen").style.display = "none";
+
+    const takeover = document.getElementById("takeover");
+    takeover.style.display = "block";
+
+    // Begin duplicating diagonally
+    interval = setInterval(() => {
+
+        const help = document.createElement("div");
+
+        help.className = "help";
+        help.textContent = "HELP";
+
+        help.style.left = x + "px";
+        help.style.top = y + "px";
+
+        takeover.appendChild(help);
+
+        // Move diagonally
+        x += 75;
+        y += 55;
+
+        // Start another diagonal line when reaching the edge
+        if (x > window.innerWidth - 100) {
+            x = 20;
+            y += 55;
+        }
+
+        // Restart vertically when reaching the bottom
+        if (y > window.innerHeight - 50) {
+            x = 20;
+            y = 20;
+        }
+
+    }, 100);
+
+}
+
+function decline() {
+    document.getElementById("warning").innerHTML = `
+        <h1>CONNECTION TERMINATED</h1>
+        <p>YOU WERE NOT SUPPOSED TO FIND THIS.</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>
